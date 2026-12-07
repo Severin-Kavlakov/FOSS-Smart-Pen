@@ -1,0 +1,119 @@
+Conduct a comprehensive, systematic literature search. Search academic papers, conference proceedings, theses, technical reports, patents, and relevant technical documentation. Prioritise primary and peer-reviewed research, but include useful older foundational work and recent publications. Search internationally and across disciplines
+
+CONTEXT
+
+We're developing a low-cost open-source smart pen for the European Patent Office Young Inventors Prize (Sept 2027) and the Bulgarian National Olympiad in Information Technology (NOIT) (Jan 2027), category: Robotics & AI
+
+It should: capture handwriting and drawing on all flat surfaces, convert movement to digital strokes in real time (transmit the result to any computer - desktop or handheld), be compact, affordable, repairable, open-source, support standart writing refills, have a universal grippler for changeable refills, pencil leads or other suitably sized objects
+
+Target cost €100. Team of 3 high school students. 1year deadline. Student 1: lead coder and researcher; 2: helper researcher, Maths lead; 3: helper coder and tester
+
+CURRENT HARDWARE & CONSTRAINTS
+
+Microcontroller: Arduino Nano ATmega328P - old bootloader. Later a ESP32
+
+IMU: GY-512 breakout (MPU-6050): orientation estimation, tilt compensation, movement-state detection. Absolute position - accelerometer double integration drifts, gyroscope integration accumulates error, absolute yaw - unobservable without external reference
+
+Optical tracking candidates: optical navigation or mouse sensors. Optical flow - investigated as a possible source of planar movement. Working distance = a few mm from the pen tip. From manufacturer documentation and independent research, verify: working distance, resolution, field of view, frame rate, illumination, surface requirements, tilt sensitivity, power consumption
+
+Other hardware: Raspberry Pi 3B+, Arduino Mega 2560, 3 Nano boards, 2 ATtiny85's, prototyping equipment
+
+Power: prototype: USB; investigate AAA battery operation, voltage regulation, boost converters, sensor and wireless consumption, sleep modes, realistic battery life
+
+Mechanical: diameter < 15 mm; compact internal layout
+
+FOR INVESTIGATION
+
+Flashpen (ETH Zurich, 2021). Find its original publication, supplementary material, source code, and related work. Examine sensor placement, optical assembly and flow, sensor-to-tip calibration, coordinate transformations, sensor fusion, sampling frequency, accuracy, mechanical construction, and limitations
+
+DeltaPen (ETH Zurich, 2022). Find its original publication and related work. Examine why two optical sensors are used, how translation and rotation are estimated, sensor calibration and synchronisation, the effect of sensor separation, the role of the IMU and magnetometer, contact detection, accuracy, operating conditions, complexity, cost, and power consumption
+
+Anoto patterned-paper pens, Logitech and other optical digital pens, Wacom and EMR systems, active styluses, camera-based tracking, optical-flow smart pens, commercial digital pens, low-cost DIY ones. Assess reproducibility within our budget and constraints
+
+RESEARCH AREAS
+
+Optical flow & navigation: optical mouse sensors, near-field tracking, planar displacement estimation, paper tracking, surface texture and optical properties, sensor distance and angle sensitivity, lens design, tilt compensation, multiple sensors for rotation, and low-power implementations. Prioritise mathematical models and measured results
+
+Inertial sensing and sensor fusion: IMU-based pen orientation, accelerometer and gyroscope fusion, complementary, Kalman, extended Kalman, Madgwick, Mahony filters, 6 axis orientation estimation, gyro bias and drift, optical-inertial fusion, writing-state detection, limitations of 6 axis IMUs. Compare: accuracy, computational cost, memory, sampling requirements; especially for the ATmega328P
+
+Coordinate systems and geometric modeling: sensor-to-page transformations, tilt compensation, pen-tip offset, calibration using reference points, inclined surfaces, drift correction, axial rotation estimation, conversion of optical-flow measurements into millimetres. Investigate dual sensors, mechanical encoders, and other ways to measure rotation
+
+Contact, pressure, and pen-state detection: force/pressure sensitive sensors, optical contact detection, pen-down and pen-up detection, IMU-based writing-state detection, proximity sensors, time-of-flight sensors, sensor fusion. Distinguish writing contact, stationary contact, lifted movement, movement without writing, temporary loss of optical tracking
+
+Real-time embedded implementation: micro controller sensor acquisition, high-frequency I2C, interrupts, non-blocking firmware, timestamps, synchronization, serial latency, packet design, error detection, signal processing, fixed-point arithmetic, performance measurement. Investigate how to achieve and measure less than 20 ms end-to-end latency. Distinguish sampling rate from end-to-end latency
+
+Wireless communication and power: Bluetooth Low Energy, low-power communication, battery-powered optical tracking, sensor power optimization, AAA-powered electronics, voltage conversion, sleep modes, duty cycling. Identify which need a more capable micro controller
+
+Handwriting recognition: pen trajectories, x-y coordinates, timestamps, pressure and pen states, quantization
+
+Investigate IAM, EMNIST, CROHME, and other relevant datasets, including limitations and licensing
+
+Human-computer interaction and accessibility: educational, note-taking, assistive applications; low-cost educational devices; ergonomics; perceived responsiveness; writing while viewing digital output; accessibility for people with handwriting difficulties; and evidence for the educational value of handwriting digitization
+
+Sustainable and modular design: modular electronics, repairability, lifetime extension, electronic waste, life-cycle assessment
+
+Mechanical and optical engineering: miniature optical assemblies, transparent windows, sensor alignment, pen-tip mechanisms, spring-loaded designs, vibration, stability, tolerances, ergonomics, interchangeable refills, maintaining a fixed sensor-to-tip relationship
+
+PROBLEMS
+
+For each: 
+- find 2+ evidence-supported approaches where possible;
+- explain: principles, tradeofs, cost, complexity, prototyping relevance, research gaps
+- recommend experiments
+
+1. How can a sensor placed a few mm from the pen tip detect the pen tip's movement
+2. How can rotation around the pen's longitudinal axis be measured
+3. How can optical displacement be converted into page displacement when the pen is tilted
+4. How can the distance and orientation between the optical sensor and writing tip be compensated for?
+5. How does optical tracking perform on different types of surfaces
+6. How can tracking error be reduced without specialised external sensors
+7. How can responsive real-time output be achieved
+8. Which experiments and quantitative metrics can demonstrate performance scientifically
+
+SEARCH STRATEGY
+
+Search broadly using terms and synonyms including digital pen, smart pen, electronic pen, handwriting digitisation, online handwriting capture, pen trajectory tracking, optical mouse sensor, optical navigation sensor, optical flow, near-field optical flow, PMW3360, PMW3901, P3040, ADNS-3080, optical-inertial fusion, IMU pen tracking, six-axis IMU, pen orientation, tilt compensation, rotation estimation, dual optical sensors, pen-down detection, handwriting recognition, embedded recognition, low-cost digital input, and sustainable electronic pen
+
+Search citation networks in both directions for Flashpen and DeltaPen. Follow their references and identify later publications that cite them. Search robotics, optical engineering, embedded systems, signal processing, human-computer interaction, mechanical engineering, and sustainable design. Continue beyond the first few relevant papers until the major research areas and citation networks have been explored
+
+REQUIRED OUTPUT
+
+1. MOST RELEVANT PUBLICATIONS
+
+Rank them. For each, provide: full title, authors, year, journal or conference, DOI or stable URL, publication type, peer-review status, concise contribution, relevance, adaptable hardware or software concepts, limitations, free accessibility status. Prioritise relevance
+
+2. RESEARCH BY TECHNICAL AREA
+
+Organise additional publications under the research areas above
+
+3. TECHNOLOGY COMPARISONS
+
+Compare optical sensors and tracking architectures; single- vs. dual-sensor systems; fusion algorithms; contact-detection ; handwriting-recognition; wireless options; power-management strategies. Include numerical data only when reported. Distinguish measured results, manufacturer specifications, theoretical estimates, and your interpretations
+
+4. SOLUTIONS TO THE TWELVE TECHNICAL PROBLEMS
+
+Address each problem using: engineering challenge, relevant publications, competing approaches, scientific principles, implementation difficulty, recommended prototypes, and unresolved questions. Do not treat methods as certainly validated only because they were publsihed
+
+5. RESEARCH GAPS AND ORIGINALITY
+
+Identify limitations of existing digital pens, expensive features, combinations of techniques that remain unexplored, opportunities for a low-cost open-source implementation. Suggest potentially useful contributions, do not claim novelty because a simialar product was not found. Explain what further searching would be needed
+
+6. RECOMMENDED READING LIST
+
+Select 15–25 publications in a logical reading order, from foundational principles to implementation-specific research. For each, explain why it matters, which project decision it could influence, and important sections, equations, diagrams, experiments
+
+7. EXPERIMENTAL METHODS
+
+Recommend literature based tests for: position accuracy, relative displacement error, drift, rotation error, tilt sensitivity, surface compatibility, pen-state classification, end-to-end latency, sampling frequency, power consumption, battery life, recognition accuracy, user comfort, writing quality. Identify relevant publications or established evaluation standards
+
+8. COMPLETE BIBLIOGRAPHY
+
+Provide IEEE-style references with DOI links wherever available. Separate peer-reviewed papers, preprints, theses, technical reports, patents, manufacturer documentation; from non-academic sources. Mark unverified details
+
+SOURCE QUALITY AND VERIFICATION
+
+Prioritise original research; use reviews to identify primary sources. Verify metadata against publishers, DOI registries, institutional repositories. Link original sources. Do not make detailed claims just from titles or abstracts. Distinguish manufacturer specifications from independent measurements. Report contradictory evidence. Mark inaccessible full texts. Check reuse and licensing for: datasets, source code, diagrams, hardware designs. Never invent: citations, DOIs, titles, authors, performance figures
+
+FINAL PURPOSE
+
+The research should provide practical engineering guidance, not a generic essay. It must help us determine what has already been developed, which approaches work, their limitations, what we can reproduce, what to prototype first, how to validate performance, where a meaningful contribution may exist, and how to demonstrate it convincingly in a scientific competition
